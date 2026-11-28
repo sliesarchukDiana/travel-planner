@@ -9,7 +9,6 @@ export default function SavedPage() {
     const savedCodes = useSavedStore((s) => s.savedCodes);
     const clearSaved = useSavedStore((s) => s.clearSaved);
     const { data: destinations, isLoading, isError, refetch } = useDestinations();
-
     const savedDestinations = useMemo(() => {
         if (!destinations) return [];
         const codeSet = new Set(savedCodes);

@@ -8,7 +8,6 @@ import type {
 
 const STORAGE_KEY = 'travel-planner-trips';
 const NETWORK_DELAY_MS = 250;
-
 const delay = (ms = NETWORK_DELAY_MS) =>
     new Promise((resolve) => setTimeout(resolve, ms));
 
