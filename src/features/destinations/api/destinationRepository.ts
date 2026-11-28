@@ -25,7 +25,7 @@ function mapDtoToDestination(dto: WorldCountryDto): Destination {
         officialName: dto.name.official,
         capital: dto.capital?.[0] ?? 'Не вказано',
         region: dto.region,
-        population: Math.round(dto.area ?? 0),
+        area: Math.round(dto.area ?? 0),
         flagUrl: `https://flagcdn.com/${code2}.svg`,
         flagAlt: `Прапор ${dto.name.common}`,
         latlng: dto.latlng?.length === 2 ? dto.latlng : null,

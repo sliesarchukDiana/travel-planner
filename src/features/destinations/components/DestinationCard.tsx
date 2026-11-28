@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { Bookmark, MapPin, Users } from 'lucide-react';
+import { Bookmark, MapPin, Maximize2 } from 'lucide-react';
 import type { Destination } from '../types/destination';
 import { useSavedStore } from '../../../shared/store/useSavedStore';
 import { useUiStore } from '../../../shared/store/UseUiStore';
@@ -62,8 +62,8 @@ export function DestinationCard({ destination }: DestinationCardProps) {
                         <span className="truncate">{destination.capital}</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                        <Users className="w-3.5 h-3.5 shrink-0" />
-                        <span>{destination.population.toLocaleString('uk-UA')}</span>
+                        <Maximize2 className="w-3.5 h-3.5 shrink-0" />
+                        <span>{destination.area.toLocaleString('uk-UA')} км²</span>
                     </div>
                 </div>
             </div>
