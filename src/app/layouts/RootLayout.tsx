@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import { Link, NavLink, Outlet } from 'react-router';
 import { Bookmark, Compass, Moon, Sun } from 'lucide-react';
-import { useUiStore } from '../../shared/store/UseUiStore';
 import { useSavedStore } from '../../shared/store/useSavedStore';
 import { ToastContainer } from '../../shared/components/ToastContainer';
+import {useUiStore} from "../../shared/store/useUiStore.ts";
 
 export function RootLayout() {
     const theme = useUiStore((s) => s.theme);

@@ -15,8 +15,6 @@ interface WorldCountryDto {
     languages?: Record<string, string>;
 }
 
-let cachedCountries: Destination[] | null = null;
-
 function mapDtoToDestination(dto: WorldCountryDto): Destination {
     const code2 = dto.cca2.toLowerCase();
     return {
@@ -40,14 +38,12 @@ function mapDtoToDestination(dto: WorldCountryDto): Destination {
 }
 
 async function fetchAllCountries(): Promise<Destination[]> {
-    if (cachedCountries) return cachedCountries;
     const res = await fetch(COUNTRIES_URL);
     if (!res.ok) {
         throw new Error(`Помилка завантаження напрямків (${res.status})`);
     }
     const data: WorldCountryDto[] = await res.json();
-    cachedCountries = data.map(mapDtoToDestination);
-    return cachedCountries;
+    return data.map(mapDtoToDestination);
 }
 
 export const destinationRepository = {

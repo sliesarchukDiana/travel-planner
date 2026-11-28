@@ -1,6 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { destinationRepository } from '../api/destinationRepository';
 
+const COUNTRIES_STALE_TIME = 1000 * 60 * 30;
+
 export const destinationKeys = {
     all: ['destinations'] as const,
     detail: (code: string) => ['destinations', code] as const,
@@ -11,6 +13,7 @@ export function useDestinations() {
     return useQuery({
         queryKey: destinationKeys.all,
         queryFn: destinationRepository.getAll,
+        staleTime: COUNTRIES_STALE_TIME
     });
 }
 
@@ -19,6 +22,7 @@ export function useDestination(code: string | undefined) {
         queryKey: destinationKeys.detail(code ?? ''),
         queryFn: () => destinationRepository.getByCode(code!),
         enabled: Boolean(code),
+        staleTime: COUNTRIES_STALE_TIME
     });
 }
 
@@ -27,5 +31,6 @@ export function useBorderDestinations(codes: string[]) {
         queryKey: destinationKeys.borders(codes),
         queryFn: () => destinationRepository.getByCodes(codes),
         enabled: codes.length > 0,
+        staleTime: COUNTRIES_STALE_TIME
     });
 }
