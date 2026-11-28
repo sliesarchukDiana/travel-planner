@@ -4,7 +4,7 @@ export interface Destination {
     officialName: string;
     capital: string;
     region: string;
-    population: number;
+    area: number;
     flagUrl: string;
     flagAlt: string;
     latlng: [number, number] | null;

@@ -48,10 +48,10 @@ export default function DestinationsPage() {
                 switch (sort) {
                     case 'name-desc':
                         return b.name.localeCompare(a.name);
-                    case 'pop-desc':
-                        return b.population - a.population;
-                    case 'pop-asc':
-                        return a.population - b.population;
+                    case 'area-desc':
+                        return b.area - a.area;
+                    case 'area-asc':
+                        return a.area - b.area;
                     default:
                         return a.name.localeCompare(b.name);
                 }
@@ -105,10 +105,10 @@ export default function DestinationsPage() {
                     onChange={(e) => updateParams({ sort: e.target.value })}
                     className="md:col-span-4 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 >
-                    <option value="name-asc">Назва (А → Я)</option>
-                    <option value="name-desc">Назва (Я → А)</option>
-                    <option value="pop-desc">Населення (за спаданням)</option>
-                    <option value="pop-asc">Населення (за зростанням)</option>
+                    <option value="name-asc">Назва (A → Z)</option>
+                    <option value="name-desc">Назва (Z → A)</option>
+                    <option value="area-desc">Площа (за спаданням)</option>
+                    <option value="area-asc">Площа (за зростанням)</option>
                 </select>
             </div>
 

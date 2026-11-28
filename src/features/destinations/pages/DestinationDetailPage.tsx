@@ -99,9 +99,9 @@ export default function DestinationDetailPage() {
                             <dd className="font-medium mt-0.5">{destination.region}</dd>
                         </div>
                         <div>
-                            <dt className="text-slate-500 dark:text-slate-400">Населення</dt>
+                            <dt className="text-slate-500 dark:text-slate-400">Площа</dt>
                             <dd className="font-medium mt-0.5">
-                                {destination.population.toLocaleString('uk-UA')}
+                                {destination.area.toLocaleString('uk-UA')} км²
                             </dd>
                         </div>
                         <div>
