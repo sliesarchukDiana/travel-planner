@@ -1,19 +1,37 @@
-import type { Destination, RestCountryDto } from '../types/destination';
+import type { Destination } from '../types/destination';
 
-const BASE_URL = 'https://restcountries.com/v3.1';
-const FIELDS =
-    'cca3,name,capital,region,population,flags,latlng,borders,currencies,languages';
+const COUNTRIES_URL =
+    'https://cdn.jsdelivr.net/npm/world-countries@5/countries.json';
 
-function mapDtoToDestination(dto: RestCountryDto): Destination {
+interface WorldCountryDto {
+    cca2: string;
+    cca3: string;
+    name: {
+        common: string;
+        official: string;
+    };
+    capital?: string[];
+    region: string;
+    area?: number;
+    latlng?: [number, number];
+    borders?: string[];
+    currencies?: Record<string, { name: string; symbol?: string }>;
+    languages?: Record<string, string>;
+}
+
+let cachedCountries: Destination[] | null = null;
+
+function mapDtoToDestination(dto: WorldCountryDto): Destination {
+    const code2 = dto.cca2.toLowerCase();
     return {
         code: dto.cca3,
         name: dto.name.common,
         officialName: dto.name.official,
         capital: dto.capital?.[0] ?? 'Не вказано',
         region: dto.region,
-        population: dto.population,
-        flagUrl: dto.flags.svg || dto.flags.png,
-        flagAlt: dto.flags.alt || `Прапор ${dto.name.common}`,
+        population: Math.round(dto.area ?? 0),
+        flagUrl: `https://flagcdn.com/${code2}.svg`,
+        flagAlt: `Прапор ${dto.name.common}`,
         latlng: dto.latlng?.length === 2 ? dto.latlng : null,
         borders: dto.borders ?? [],
         currencies: dto.currencies
@@ -25,37 +43,38 @@ function mapDtoToDestination(dto: RestCountryDto): Destination {
     };
 }
 
+async function fetchAllCountries(): Promise<Destination[]> {
+    if (cachedCountries) return cachedCountries;
+
+    const res = await fetch(COUNTRIES_URL);
+    if (!res.ok) {
+        throw new Error(`Помилка завантаження напрямків (${res.status})`);
+    }
+    const data: WorldCountryDto[] = await res.json();
+    cachedCountries = data.map(mapDtoToDestination);
+    return cachedCountries;
+}
+
 export const destinationRepository = {
     async getAll(): Promise<Destination[]> {
-        const res = await fetch(`${BASE_URL}/all?fields=${FIELDS}`);
-        if (!res.ok) {
-            throw new Error(`Помилка завантаження напрямків (${res.status})`);
-        }
-        const data: RestCountryDto[] = await res.json();
-        return data.map(mapDtoToDestination);
+        return fetchAllCountries();
     },
 
     async getByCode(code: string): Promise<Destination> {
-        const res = await fetch(`${BASE_URL}/alpha/${encodeURIComponent(code)}`);
-        if (!res.ok) {
-            throw new Error(`Напрямок "${code}" не знайдено (${res.status})`);
-        }
-        const data: RestCountryDto[] = await res.json();
-        if (!data[0]) {
+        const all = await fetchAllCountries();
+        const found = all.find(
+            (c) => c.code.toLowerCase() === code.toLowerCase()
+        );
+        if (!found) {
             throw new Error(`Напрямок "${code}" не знайдено`);
         }
-        return mapDtoToDestination(data[0]);
+        return found;
     },
 
     async getByCodes(codes: string[]): Promise<Destination[]> {
         if (codes.length === 0) return [];
-        const res = await fetch(
-            `${BASE_URL}/alpha?codes=${codes.map(encodeURIComponent).join(',')}&fields=${FIELDS}`
-        );
-        if (!res.ok) {
-            throw new Error(`Помилка завантаження сусідніх країн (${res.status})`);
-        }
-        const data: RestCountryDto[] = await res.json();
-        return data.map(mapDtoToDestination);
+        const all = await fetchAllCountries();
+        const codeSet = new Set(codes.map((c) => c.toUpperCase()));
+        return all.filter((c) => codeSet.has(c.code.toUpperCase()));
     },
 };
