@@ -4,13 +4,12 @@ import { persist } from 'zustand/middleware';
 interface SavedState {
     savedCodes: string[];
     toggleSaved: (code: string) => void;
-    isSaved: (code: string) => boolean;
     clearSaved: () => void;
 }
 
 export const useSavedStore = create<SavedState>()(
     persist(
-        (set, get) => ({
+        (set) => ({
             savedCodes: [],
             toggleSaved: (code) =>
                 set((state) => {
@@ -21,7 +20,6 @@ export const useSavedStore = create<SavedState>()(
                             : [...state.savedCodes, code],
                     };
                 }),
-            isSaved: (code) => get().savedCodes.includes(code),
             clearSaved: () => set({ savedCodes: [] }),
         }),
         {

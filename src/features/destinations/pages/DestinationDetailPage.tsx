@@ -7,7 +7,7 @@ import { AddStopForm } from '../../trips/components/AddStopForm';
 import { Modal } from '../../../shared/components/Modal';
 import { ErrorState, LoadingState } from '../../../shared/components/AsyncStates';
 import { useSavedStore } from '../../../shared/store/useSavedStore';
-import { useUiStore } from '../../../shared/store/useUiStore.ts';
+import { useUiStore } from '../../../shared/store/useUiStore';
 
 export default function DestinationDetailPage() {
     const { code } = useParams<{ code: string }>();

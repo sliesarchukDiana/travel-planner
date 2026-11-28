@@ -5,7 +5,7 @@ import { useDestinations } from '../hooks/useDestinations';
 import { DestinationCard } from '../components/DestinationCard';
 import {EmptyState, ErrorState, LoadingState} from '../../../shared/components/AsyncStates';
 
-const REGIONS = ['All', 'Europe', 'Asia', 'Americas', 'Africa', 'Oceania'];
+const REGIONS = ['All', 'Europe', 'Asia', 'Americas', 'Africa', 'Oceania', 'Antarctic'];
 const PAGE_SIZE = 12;
 
 export default function DestinationsPage() {
