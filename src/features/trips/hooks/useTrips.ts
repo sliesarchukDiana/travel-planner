@@ -6,7 +6,7 @@ import type {
     Trip,
     UpdateTripInput,
 } from '../types/trip';
-import { useUiStore } from '../../../shared/store/UseUiStore';
+import { useUiStore } from '../../../shared/store/useUiStore.ts';
 
 export const tripKeys = {
     all: ['trips'] as const,
@@ -114,7 +114,6 @@ export function useRemoveTripStop(tripId: string) {
                     stops: previousTrip.stops.filter((s) => s.id !== stopId),
                 });
             }
-
             return { previousTrip };
         },
         onError: (err: Error, _, context) => {
@@ -126,6 +125,9 @@ export function useRemoveTripStop(tripId: string) {
         onSettled: () => {
             queryClient.invalidateQueries({ queryKey: tripKeys.detail(tripId) });
             queryClient.invalidateQueries({ queryKey: tripKeys.all });
+        },
+        onSuccess: () => {
+            addToast('Зупинку видалено з маршруту', 'info');
         },
     });
 }

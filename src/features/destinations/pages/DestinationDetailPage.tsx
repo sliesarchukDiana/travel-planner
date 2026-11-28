@@ -7,14 +7,18 @@ import { AddStopForm } from '../../trips/components/AddStopForm';
 import { Modal } from '../../../shared/components/Modal';
 import { ErrorState, LoadingState } from '../../../shared/components/AsyncStates';
 import { useSavedStore } from '../../../shared/store/useSavedStore';
-import { useUiStore } from '../../../shared/store/UseUiStore';
+import { useUiStore } from '../../../shared/store/useUiStore.ts';
 
 export default function DestinationDetailPage() {
     const { code } = useParams<{ code: string }>();
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const { data: destination, isLoading, isError, refetch } = useDestination(code);
     const { data: borders } = useBorderDestinations(destination?.borders ?? []);
-    const isSaved = useSavedStore((s) => (code ? s.savedCodes.includes(code) : false));
+
+    const isSaved = useSavedStore((s) =>
+        destination ? s.savedCodes.includes(destination.code) : false
+    );
+
     const toggleSaved = useSavedStore((s) => s.toggleSaved);
     const addToast = useUiStore((s) => s.addToast);
 

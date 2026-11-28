@@ -1,5 +1,5 @@
 import { X, CheckCircle2, AlertCircle, Info } from 'lucide-react';
-import { useUiStore } from '../store/UseUiStore.ts';
+import {useUiStore} from "../store/useUiStore.ts";
 
 const icons = {
     success: <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />,
@@ -8,7 +8,8 @@ const icons = {
 };
 
 export function ToastContainer() {
-    const { toasts, removeToast } = useUiStore();
+    const toasts = useUiStore((s) => s.toasts);
+    const removeToast = useUiStore((s) => s.removeToast);
     if (toasts.length === 0) return null;
 
     return (
