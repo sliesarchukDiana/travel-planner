@@ -9,7 +9,6 @@ interface WeatherWidgetProps {
 
 export function WeatherWidget({ latlng }: WeatherWidgetProps) {
     const { data, isLoading, isError, refetch } = useWeather(latlng);
-
     if (!latlng) {
         return (
             <p className="text-sm text-slate-500 dark:text-slate-400">

@@ -14,7 +14,6 @@ interface AddStopFormProps {
 export function AddStopForm({ destination, onSuccess }: AddStopFormProps) {
     const { data: trips, isLoading } = useTrips();
     const addStopMutation = useAddTripStop();
-
     const {
         register,
         handleSubmit,

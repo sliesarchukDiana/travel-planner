@@ -11,7 +11,6 @@ const PAGE_SIZE = 12;
 export default function DestinationsPage() {
     const [searchParams, setSearchParams] = useSearchParams();
     const { data: destinations, isLoading, isError, refetch } = useDestinations();
-
     const q = searchParams.get('q') ?? '';
     const region = searchParams.get('region') ?? 'All';
     const sort = searchParams.get('sort') ?? 'name-asc';
@@ -75,7 +74,6 @@ export default function DestinationsPage() {
                 </p>
             </div>
 
-            {/* Панель пошуку, фільтрації та сортування */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
                 <div className="relative md:col-span-5">
                     <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -124,7 +122,6 @@ export default function DestinationsPage() {
             )}
 
             {!isLoading && !isError && paginated.length === 0 && <EmptyState />}
-
             {!isLoading && !isError && paginated.length > 0 && (
                 <>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">

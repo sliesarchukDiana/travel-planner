@@ -1,17 +1,8 @@
 import type { WeatherForecast } from '../types/weather';
 
 interface OpenMeteoDto {
-    current: {
-        temperature_2m: number;
-        wind_speed_10m: number;
-        weather_code: number;
-    };
-    daily: {
-        time: string[];
-        temperature_2m_max: number[];
-        temperature_2m_min: number[];
-        weather_code: number[];
-    };
+    current: { temperature_2m: number; wind_speed_10m: number; weather_code: number; };
+    daily: { time: string[]; temperature_2m_max: number[]; temperature_2m_min: number[]; weather_code: number[]; };
 }
 
 export const weatherRepository = {

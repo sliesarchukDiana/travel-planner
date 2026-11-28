@@ -12,10 +12,8 @@ import { useUiStore } from '../../../shared/store/UseUiStore';
 export default function DestinationDetailPage() {
     const { code } = useParams<{ code: string }>();
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-
     const { data: destination, isLoading, isError, refetch } = useDestination(code);
     const { data: borders } = useBorderDestinations(destination?.borders ?? []);
-
     const isSaved = useSavedStore((s) => (code ? s.savedCodes.includes(code) : false));
     const toggleSaved = useSavedStore((s) => s.toggleSaved);
     const addToast = useUiStore((s) => s.addToast);

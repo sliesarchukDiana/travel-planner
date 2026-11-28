@@ -10,12 +10,7 @@ interface TripFormProps {
     submitLabel?: string;
 }
 
-export function TripForm({
-                             defaultValues,
-                             onSubmit,
-                             isPending = false,
-                             submitLabel = 'Зберегти маршрут',
-                         }: TripFormProps) {
+export function TripForm({ defaultValues, onSubmit, isPending = false, submitLabel = 'Зберегти маршрут',}: TripFormProps) {
     const {
         register,
         handleSubmit,
@@ -32,8 +27,7 @@ export function TripForm({
         },
     });
 
-    const inputClass =
-        'w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500';
+    const inputClass = 'w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500';
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>

@@ -12,7 +12,6 @@ export function DestinationCard({ destination }: DestinationCardProps) {
     const isSaved = useSavedStore((s) => s.savedCodes.includes(destination.code));
     const toggleSaved = useSavedStore((s) => s.toggleSaved);
     const addToast = useUiStore((s) => s.addToast);
-
     const handleToggleSave = (e: React.MouseEvent) => {
         e.preventDefault();
         toggleSaved(destination.code);

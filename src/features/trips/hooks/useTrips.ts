@@ -83,10 +83,7 @@ export function useAddTripStop() {
     const addToast = useUiStore((s) => s.addToast);
 
     return useMutation({
-        mutationFn: ({
-                         tripId,
-                         stop,
-                     }: {
+        mutationFn: ({tripId, stop,}: {
             tripId: string;
             stop: AddTripStopInput;
         }) => tripRepository.addStop(tripId, stop),

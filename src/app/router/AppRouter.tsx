@@ -4,20 +4,15 @@ import { RootLayout } from '../layouts/RootLayout';
 import { LoadingState } from '../../shared/components/AsyncStates';
 
 const DestinationsPage = lazy(
-    () => import('../../features/destinations/pages/DestinationsPage')
-);
+    () => import('../../features/destinations/pages/DestinationsPage'));
 const DestinationDetailPage = lazy(
-    () => import('../../features/destinations/pages/DestinationDetailPage')
-);
+    () => import('../../features/destinations/pages/DestinationDetailPage'));
 const TripsPage = lazy(
-    () => import('../../features/trips/pages/TripsPage')
-);
+    () => import('../../features/trips/pages/TripsPage'));
 const TripDetailPage = lazy(
-    () => import('../../features/trips/pages/TripDetailPage')
-);
+    () => import('../../features/trips/pages/TripDetailPage'));
 const SavedPage = lazy(
-    () => import('../../features/saved/pages/SavedPage')
-);
+    () => import('../../features/saved/pages/SavedPage'));
 
 export function AppRouter() {
     return (
