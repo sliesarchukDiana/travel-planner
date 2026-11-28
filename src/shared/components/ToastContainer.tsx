@@ -1,5 +1,5 @@
 import { X, CheckCircle2, AlertCircle, Info } from 'lucide-react';
-import {useUiStore} from "../store/useUiStore.ts";
+import {useUiStore} from "../store/useUiStore";
 
 const icons = {
     success: <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />,

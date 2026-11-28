@@ -1,12 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { tripRepository } from '../api/tripRepository';
-import type {
-    AddTripStopInput,
-    CreateTripInput,
-    Trip,
-    UpdateTripInput,
-} from '../types/trip';
-import { useUiStore } from '../../../shared/store/useUiStore.ts';
+import type {AddTripStopInput, CreateTripInput, Trip, UpdateTripInput,} from '../types/trip';
+import { useUiStore } from '../../../shared/store/useUiStore';
 
 export const tripKeys = {
     all: ['trips'] as const,

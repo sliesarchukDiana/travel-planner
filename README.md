@@ -35,3 +35,4 @@ SPA-застосунок для пошуку туристичних напрям
 ```bash
 npm install
 npm run dev
+```

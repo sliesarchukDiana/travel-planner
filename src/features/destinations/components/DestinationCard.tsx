@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import { Bookmark, MapPin, Maximize2 } from 'lucide-react';
 import type { Destination } from '../types/destination';
 import { useSavedStore } from '../../../shared/store/useSavedStore';
-import { useUiStore } from '../../../shared/store/useUiStore.ts';
+import { useUiStore } from '../../../shared/store/useUiStore';
 
 interface DestinationCardProps {
     destination: Destination;

@@ -2,6 +2,8 @@ import type { Destination } from '../types/destination';
 
 const COUNTRIES_URL = 'https://cdn.jsdelivr.net/npm/world-countries@5/countries.json';
 
+let countriesPromise: Promise<Destination[]> | null = null;
+
 interface WorldCountryDto {
     cca2: string;
     cca3: string;
@@ -38,12 +40,21 @@ function mapDtoToDestination(dto: WorldCountryDto): Destination {
 }
 
 async function fetchAllCountries(): Promise<Destination[]> {
-    const res = await fetch(COUNTRIES_URL);
-    if (!res.ok) {
-        throw new Error(`Помилка завантаження напрямків (${res.status})`);
+    if (!countriesPromise) {
+        countriesPromise = fetch(COUNTRIES_URL)
+            .then(async (res) => {
+                if (!res.ok) {
+                    throw new Error(`Помилка завантаження напрямків (${res.status})`);
+                }
+                const data: WorldCountryDto[] = await res.json();
+                return data.map(mapDtoToDestination);
+            })
+            .catch((err) => {
+                countriesPromise = null;
+                throw err;
+            });
     }
-    const data: WorldCountryDto[] = await res.json();
-    return data.map(mapDtoToDestination);
+    return countriesPromise;
 }
 
 export const destinationRepository = {
